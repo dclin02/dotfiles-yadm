@@ -10,7 +10,7 @@
         "modules-right": [
             "mpris",
             "custom/audio_idle_inhibitor",
-            "disk",
+            // "disk",
             "memory",
             "cpu",
             "temperature",
@@ -56,12 +56,11 @@
               "none": ""
             }
         },
-
-        "disk": {
-            "format": " {free}",
-            "path": "/",
-            "interval": 30
-        },
+        // "disk": {
+        //     "format": " {free}",
+        //     "path": "/",
+        //     "interval": 30
+        // },
         "memory": {
             "format": " {used}G/{total}G ({percentage}%)",
             "interval": 2
