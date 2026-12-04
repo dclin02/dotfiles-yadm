@@ -26,7 +26,7 @@
                 },
                 "band1": {
                     "frequency": 105.0,
-                    "gain": 11.5,
+                    "gain": 8.5,
                     "mode": "APO (DR)",
                     "mute": false,
                     "q": 0.6666666865348816,
@@ -143,7 +143,7 @@
                 },
                 "band1": {
                     "frequency": 105.0,
-                    "gain": 11.5,
+                    "gain": 8.5,
                     "mode": "APO (DR)",
                     "mute": false,
                     "q": 0.6666666865348816,
