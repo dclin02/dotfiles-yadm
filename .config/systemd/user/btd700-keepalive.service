@@ -1,0 +1,15 @@
+[Unit]
+Description=Keep the Sennheiser BTD 700 active when selected as the default output
+After=pipewire.service wireplumber.service
+PartOf=pipewire.service wireplumber.service
+ConditionFileIsExecutable=/usr/bin/pw-cat
+ConditionFileIsExecutable=/usr/bin/pw-metadata
+ConditionFileIsExecutable=/usr/bin/jq
+
+[Service]
+ExecStart=%h/.local/bin/btd700-keepalive
+Restart=always
+RestartSec=2s
+
+[Install]
+WantedBy=default.target

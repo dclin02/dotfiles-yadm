@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+selected_sink=
+playback_sink=
+playback_pid=
+default_update="^update: id:0 key:'default\.audio\.sink' value:'(.*)' type:"
+
+stop_playback() {
+    if [[ -n $playback_pid ]]; then
+        kill "$playback_pid" 2>/dev/null || true
+        wait "$playback_pid" 2>/dev/null || true
+        playback_pid=
+        playback_sink=
+    fi
+}
+
+exec {metadata_fd}< <(exec stdbuf -oL pw-metadata --monitor --name default 0 default.audio.sink)
+metadata_pid=$!
+cleanup() {
+    stop_playback
+    kill "$metadata_pid" 2>/dev/null || true
+    wait "$metadata_pid" 2>/dev/null || true
+}
+trap cleanup EXIT
+trap 'exit 0' INT TERM
+
+while true; do
+    # Check the player for unexpected exits only while playback is needed.
+    read_timeout=()
+    if [[ -n $playback_pid ]]; then
+        read_timeout=(-t 5)
+    fi
+
+    if IFS= read -r -u "$metadata_fd" "${read_timeout[@]}" event; then
+        if [[ $event =~ $default_update ]]; then
+            selected_sink=$(jq -r '.name | strings' <<< "${BASH_REMATCH[1]}") || selected_sink=
+        elif [[ $event == "remove: id:0 key:'default.audio.sink'" || $event == 'remove: id:0 all keys' ]]; then
+            selected_sink=
+        fi
+        case "$selected_sink" in
+            alsa_output.usb-Sennheiser_BTD_700_*) ;;
+            *) selected_sink= ;;
+        esac
+    elif (( $? <= 128 )); then
+        break
+    fi
+
+    if [[ -n $playback_pid ]] && { [[ $selected_sink != "$playback_sink" ]] || ! kill -0 "$playback_pid" 2>/dev/null; }; then
+        stop_playback
+    fi
+    if [[ -n $selected_sink && -z $playback_pid ]]; then
+        pw-cat --playback --raw --target "$selected_sink" \
+            --rate 48000 --channels 2 --format s16 --latency 250ms \
+            --properties='{ node.name = "btd700-keepalive" node.dont-fallback = true node.dont-move = true node.linger = true }' \
+            - </dev/zero &
+        playback_pid=$!
+        playback_sink=$selected_sink
+    fi
+done
