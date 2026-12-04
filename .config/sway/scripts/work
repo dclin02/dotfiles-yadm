@@ -14,6 +14,7 @@ apps=(
   "Obsidian|obsidian"
   "Slack|slack"
   "Spotify|spotify"
+  "EasyEffects|easyeffects"
   "ChatGPT|chatgpt"
 )
 
