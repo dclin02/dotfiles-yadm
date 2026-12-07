@@ -20,8 +20,15 @@ apps=(
 
 launch() {
   local name="$1" cmd="$2"
-  # match the running process by its binary name (case-insensitive, whole word)
-  if pgrep -xi "$cmd" >/dev/null 2>&1; then
+  if [[ "$cmd" == easyeffects ]]; then
+    # EasyEffects can run in the background with its window closed.
+    if swaymsg -t get_tree 2>/dev/null | jq -e 'any(.. | objects;
+      .app_id == "com.github.wwmm.easyeffects" or .window_properties.class == "Easy Effects"
+    )' >/dev/null; then
+      echo "✓ $name window already open"
+      return
+    fi
+  elif pgrep -xi "$cmd" >/dev/null 2>&1; then
     echo "✓ $name already running"
     return
   fi
