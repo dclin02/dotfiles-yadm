@@ -42,7 +42,8 @@ window#waybar {
 #workspaces button#sway-workspace-1\: label,
 #workspaces button#sway-workspace-6\: label,
 #workspaces button#sway-workspace-9\: label,
-#workspaces button#sway-workspace-14\:󰝚 label {
+#workspaces button#sway-workspace-14\:󰝚 label,
+#workspaces button#sway-workspace-17\: label {
     font-family: "MonaspiceNe Nerd Font Propo";
     font-size: 15px;
     padding-top: 1px;

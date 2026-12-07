@@ -72,6 +72,7 @@ bindsym $mod+bracketleft workspace $ws13
 bindsym $mod+bracketright workspace $ws14
 bindsym $mod+semicolon workspace $ws15
 bindsym $mod+dead_acute workspace $ws16
+bindsym $mod+m workspace $ws17
 
 # Move focused container to workspace
 bindsym $mod+Ctrl+dead_grave move container to workspace $ws0
@@ -91,6 +92,7 @@ bindsym $mod+Ctrl+bracketleft move container to workspace $ws13
 bindsym $mod+Ctrl+bracketright move container to workspace $ws14
 bindsym $mod+Ctrl+semicolon move container to workspace $ws15
 bindsym $mod+Ctrl+dead_acute move container to workspace $ws16
+bindsym $mod+Ctrl+m move container to workspace $ws17
 
 # Move to workspace with focused container
 bindsym $mod+Shift+dead_grave move container to workspace $ws0; workspace $ws0
@@ -110,6 +112,7 @@ bindsym $mod+Shift+bracketleft move container to workspace $ws13; workspace $ws1
 bindsym $mod+Shift+bracketright move container to workspace $ws14; workspace $ws14
 bindsym $mod+Shift+semicolon move container to workspace $ws15; workspace $ws15
 bindsym $mod+Shift+dead_acute move container to workspace $ws16; workspace $ws16
+bindsym $mod+Shift+m move container to workspace $ws17; workspace $ws17
 
 # Resize window
 bindsym $mod+Ctrl+r mode "resize"
@@ -271,7 +274,7 @@ bindsym $mod+Shift+Print exec grim -g "$(slurp)" ~/Pictures/$(date '+%Y-%m-%d-%T
 # Kill focused window (replaces xkill; kills focused, not click-to-kill)
 bindsym $mod+Ctrl+x exec swaymsg kill
 
-bindsym $mod+Ctrl+m exec pavucontrol
+bindsym $mod+$mod2+m exec pavucontrol
 
 # Power Profiles menu switcher (rofi)
 bindsym $mod+Shift+p exec ~/.config/sway/scripts/power-profiles
@@ -298,6 +301,7 @@ set $ws13 13
 set $ws14 14:󰝚
 set $ws15 15
 set $ws16 16
+set $ws17 17:
 
 # Output configuration (replaces ~/.screenlayout/monitor.sh)
 # eDP-1 confirmed. Dock outputs (DP-1-1/DP-1-2/DP-1-3 in X11) need Wayland names verified:
@@ -340,6 +344,7 @@ output "AOC 24G2W1G5 0x00000402" {
 # Workspace-to-output assignments
 workspace $ws0 output eDP-1
 workspace $ws1 output "LG Electronics LG ULTRAGEAR+ 403AZVNEG743" HDMI-A-1 eDP-1
+workspace $ws17 output "LG Electronics LG ULTRAGEAR+ 403AZVNEG743" HDMI-A-1 eDP-1
 workspace $ws2 output "LG Electronics LG ULTRAGEAR+ 403AZVNEG743" HDMI-A-1 eDP-1
 workspace $ws3 output "LG Electronics LG ULTRAGEAR+ 403AZVNEG743" HDMI-A-1 eDP-1
 workspace $ws4 output "LG Electronics LG ULTRAGEAR+ 403AZVNEG743" HDMI-A-1 eDP-1
