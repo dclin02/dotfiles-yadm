@@ -1,0 +1,177 @@
+{
+    "output": {
+        "blocklist": [],
+        "equalizer#15": {
+            "balance": 0.0,
+            "bypass": false,
+            "input-gain": -2.6,
+            "left": {
+                "band0": {
+                    "frequency": 23.0,
+                    "gain": 1.8300000429153442,
+                    "mode": "APO (DR)",
+                    "mute": false,
+                    "q": 0.47999998927116394,
+                    "slope": "x1",
+                    "solo": false,
+                    "type": "Bell",
+                    "width": 4.0
+                },
+                "band1": {
+                    "frequency": 72.0,
+                    "gain": 2.1500000953674316,
+                    "mode": "APO (DR)",
+                    "mute": false,
+                    "q": 0.7599999904632568,
+                    "slope": "x1",
+                    "solo": false,
+                    "type": "Bell",
+                    "width": 4.0
+                },
+                "band2": {
+                    "frequency": 134.0,
+                    "gain": -2.069999933242798,
+                    "mode": "APO (DR)",
+                    "mute": false,
+                    "q": 1.6100000143051147,
+                    "slope": "x1",
+                    "solo": false,
+                    "type": "Bell",
+                    "width": 4.0
+                },
+                "band3": {
+                    "frequency": 235.0,
+                    "gain": -1.5399999618530273,
+                    "mode": "APO (DR)",
+                    "mute": false,
+                    "q": 1.5299999713897705,
+                    "slope": "x1",
+                    "solo": false,
+                    "type": "Bell",
+                    "width": 4.0
+                },
+                "band4": {
+                    "frequency": 820.0,
+                    "gain": -3.5399999618530273,
+                    "mode": "APO (DR)",
+                    "mute": false,
+                    "q": 2.7200000286102295,
+                    "slope": "x1",
+                    "solo": false,
+                    "type": "Bell",
+                    "width": 4.0
+                },
+                "band5": {
+                    "frequency": 1010.0,
+                    "gain": 2.890000104904175,
+                    "mode": "APO (DR)",
+                    "mute": false,
+                    "q": 2.819999933242798,
+                    "slope": "x1",
+                    "solo": false,
+                    "type": "Bell",
+                    "width": 4.0
+                },
+                "band6": {
+                    "frequency": 1244.0,
+                    "gain": -1.25,
+                    "mode": "APO (DR)",
+                    "mute": false,
+                    "q": 2.9800000190734863,
+                    "slope": "x1",
+                    "solo": false,
+                    "type": "Bell",
+                    "width": 4.0
+                }
+            },
+            "mode": "IIR",
+            "num-bands": 7,
+            "output-gain": 0.0,
+            "pitch-left": 0.0,
+            "pitch-right": 0.0,
+            "right": {
+                "band0": {
+                    "frequency": 23.0,
+                    "gain": 1.8300000429153442,
+                    "mode": "APO (DR)",
+                    "mute": false,
+                    "q": 0.47999998927116394,
+                    "slope": "x1",
+                    "solo": false,
+                    "type": "Bell",
+                    "width": 4.0
+                },
+                "band1": {
+                    "frequency": 72.0,
+                    "gain": 2.1500000953674316,
+                    "mode": "APO (DR)",
+                    "mute": false,
+                    "q": 0.7599999904632568,
+                    "slope": "x1",
+                    "solo": false,
+                    "type": "Bell",
+                    "width": 4.0
+                },
+                "band2": {
+                    "frequency": 134.0,
+                    "gain": -2.069999933242798,
+                    "mode": "APO (DR)",
+                    "mute": false,
+                    "q": 1.6100000143051147,
+                    "slope": "x1",
+                    "solo": false,
+                    "type": "Bell",
+                    "width": 4.0
+                },
+                "band3": {
+                    "frequency": 235.0,
+                    "gain": -1.5399999618530273,
+                    "mode": "APO (DR)",
+                    "mute": false,
+                    "q": 1.5299999713897705,
+                    "slope": "x1",
+                    "solo": false,
+                    "type": "Bell",
+                    "width": 4.0
+                },
+                "band4": {
+                    "frequency": 820.0,
+                    "gain": -3.5399999618530273,
+                    "mode": "APO (DR)",
+                    "mute": false,
+                    "q": 2.7200000286102295,
+                    "slope": "x1",
+                    "solo": false,
+                    "type": "Bell",
+                    "width": 4.0
+                },
+                "band5": {
+                    "frequency": 1010.0,
+                    "gain": 2.890000104904175,
+                    "mode": "APO (DR)",
+                    "mute": false,
+                    "q": 2.819999933242798,
+                    "slope": "x1",
+                    "solo": false,
+                    "type": "Bell",
+                    "width": 4.0
+                },
+                "band6": {
+                    "frequency": 1244.0,
+                    "gain": -1.25,
+                    "mode": "APO (DR)",
+                    "mute": false,
+                    "q": 2.9800000190734863,
+                    "slope": "x1",
+                    "solo": false,
+                    "type": "Bell",
+                    "width": 4.0
+                }
+            },
+            "split-channels": false
+        },
+        "plugins_order": [
+            "equalizer#15"
+        ]
+    }
+}
