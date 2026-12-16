@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Easy Effects
+Comment=Easy Effects Service
+Exec=sh -c "/usr/bin/dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP && exec /usr/bin/systemctl --user start easyeffects.service"
+Icon=com.github.wwmm.easyeffects
+StartupNotify=false
+Terminal=false
+Type=Application

@@ -8,6 +8,3 @@ Type=simple
 ExecStart=/usr/bin/easyeffects --gapplication-service
 Restart=on-failure
 RestartSec=2s
-
-[Install]
-WantedBy=default.target
