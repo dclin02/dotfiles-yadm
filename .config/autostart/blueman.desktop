@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Blueman Applet
+Icon=blueman
+TryExec=blueman-applet
+# Wait for OBEX to answer before starting the applet. Remove this override
+# once Ubuntu ships the BlueZ fix for Launchpad bug 2066094.
+Exec=sh -c "if ! /usr/bin/gdbus call --session --dest org.bluez.obex --object-path / --method org.freedesktop.DBus.ObjectManager.GetManagedObjects --timeout 90 >/dev/null; then /usr/bin/logger -t blueman-autostart 'OBEX readiness check failed'; fi; exec /usr/bin/blueman-applet"
